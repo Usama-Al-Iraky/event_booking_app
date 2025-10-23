@@ -1,0 +1,119 @@
+import {
+  IControlledInput,
+  ICustomInput,
+  IEncryptedPassword,
+} from "@/types/interfaces";
+import Feather from "@expo/vector-icons/Feather";
+import React, { FC, useState } from "react";
+import { Controller, FieldValues } from "react-hook-form";
+import { Pressable, Text, TextInput, View } from "react-native";
+
+const inputIconsProps = {
+  size: 23,
+  color: "gray",
+};
+
+// Manage password visibility
+const EncryptedPassword: FC<IEncryptedPassword> = ({
+  isVisible,
+  toggleVisibility,
+}) => (
+  <Pressable onPress={toggleVisibility} className="px-2">
+    {isVisible ? (
+      <Feather name="eye" {...inputIconsProps} />
+    ) : (
+      <Feather name="eye-off" {...inputIconsProps} />
+    )}
+  </Pressable>
+);
+
+// Custom Input
+export const CustomInput: FC<ICustomInput> = ({
+  containerClassName,
+  label,
+  labelClassName,
+  inputGroupClassName,
+  className,
+  error,
+  icon,
+  secureTextEntry,
+  staticInput,
+  value,
+  onChangeText,
+  onClear,
+  editable,
+  ...props
+}) => {
+  const [isVisible, setIsVisible] = useState(!!secureTextEntry);
+
+  return (
+    <View className={`flex-1 p-2 gap-4 ${containerClassName}`}>
+      <Text
+        className={`font-[600] ${error ? "text-red-500" : ""} ${labelClassName}`}
+      >
+        {label}
+      </Text>
+      <View
+        className={`flex-row items-center justify-between border rounded-xl ${error ? "border-red-500" : ""} ${inputGroupClassName}`}
+      >
+        <TextInput
+          className={`flex-1 min-h-[50] px-2 ${className}`}
+          value={value}
+          onChangeText={onChangeText}
+          secureTextEntry={isVisible}
+          editable={staticInput ? false : editable}
+          {...props}
+        />
+        {secureTextEntry && (
+          <EncryptedPassword
+            isVisible={isVisible}
+            toggleVisibility={() => setIsVisible(!isVisible)}
+          />
+        )}
+        {staticInput ? null : value ? (
+          <Pressable
+            onPress={(e) => {
+              e.stopPropagation();
+              if (onClear) {
+                onClear();
+              } else if (onChangeText) {
+                onChangeText("");
+              }
+            }}
+            className="px-2"
+          >
+            <Feather name="x" {...inputIconsProps} />
+          </Pressable>
+        ) : null}
+        {icon ? <View className="px-2">{icon}</View> : null}
+      </View>
+      {error ? <Text className="text-red-500"> {error} </Text> : null}
+    </View>
+  );
+};
+
+export const ControlledInput = <T extends FieldValues>({
+  name,
+  control,
+  rules,
+  defaultValue,
+  error: commingError,
+  ...inputProps
+}: IControlledInput<T>) => (
+  <Controller
+    name={name}
+    control={control}
+    rules={rules}
+    defaultValue={defaultValue}
+    render={({ field: { onChange, onBlur, value }, fieldState: { error } }) => (
+      <CustomInput
+        {...inputProps}
+        onBlur={onBlur}
+        onChangeText={onChange}
+        value={value}
+        error={commingError ? commingError : error?.message}
+        onClear={() => onChange("")}
+      />
+    )}
+  />
+);
