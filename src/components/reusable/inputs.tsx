@@ -47,17 +47,20 @@ export const CustomInput: FC<ICustomInput> = ({
   const [isVisible, setIsVisible] = useState(!!secureTextEntry);
 
   return (
-    <View className={`flex-1 p-2 gap-4 ${containerClassName}`}>
-      <Text
-        className={`font-[600] ${error ? "text-red-500" : ""} ${labelClassName}`}
-      >
-        {label}
-      </Text>
+    <View className={`gap-4 ${containerClassName}`}>
+      {label ? (
+        <Text
+          className={`font-[600] ${error ? "text-red-500" : ""} ${labelClassName}`}
+        >
+          {label}
+        </Text>
+      ) : null}
       <View
-        className={`flex-row items-center justify-between border rounded-xl ${error ? "border-red-500" : ""} ${inputGroupClassName}`}
+        className={`flex-row items-center justify-between bg-gray-200 p-2 border rounded-3xl ${error ? "border-red-500" : "border-gray-200"} ${inputGroupClassName}`}
       >
+        {icon ? <Text className="px-2 text-gray-300">{icon}</Text> : null}
         <TextInput
-          className={`flex-1 min-h-[50] px-2 ${className}`}
+          className={`flex-1 min-h-[50] px-2 placeholder:font-bold placeholder:text-gray-300 ${className}`}
           value={value}
           onChangeText={onChangeText}
           secureTextEntry={isVisible}
@@ -85,7 +88,6 @@ export const CustomInput: FC<ICustomInput> = ({
             <Feather name="x" {...inputIconsProps} />
           </Pressable>
         ) : null}
-        {icon ? <View className="px-2">{icon}</View> : null}
       </View>
       {error ? <Text className="text-red-500"> {error} </Text> : null}
     </View>

@@ -11,15 +11,15 @@ import {
 type TContextValues = {
   loggedIn: boolean;
   setLoggedIn: Dispatch<SetStateAction<boolean>>;
-  loggedInUserId: number;
-  setLoggedInUserId: Dispatch<SetStateAction<number>>;
+  loggedInUserId: string;
+  setLoggedInUserId: Dispatch<SetStateAction<string>>;
 };
 
 const Context = createContext<TContextValues>({} as TContextValues);
 
 const Provider: FC<{ children: ReactNode }> = ({ children }) => {
-  const [loggedIn, setLoggedIn] = useState(false);
-  const [loggedInUserId, setLoggedInUserId] = useState<number>(0);
+  const [loggedIn, setLoggedIn] = useState(true);
+  const [loggedInUserId, setLoggedInUserId] = useState<string>("");
   return (
     <Context.Provider
       value={{

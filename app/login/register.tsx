@@ -4,6 +4,8 @@ import { ControlledInput } from "@/components/reusable/inputs";
 import { useRegister } from "@/hooks/use.handle.login";
 import { TUser } from "@/types/user";
 import { checkIsValidUsername } from "@/utils/helpFunctions";
+import Entypo from "@expo/vector-icons/Entypo";
+import FontAwesome6 from "@expo/vector-icons/FontAwesome6";
 import React, { useState } from "react";
 import { useForm } from "react-hook-form";
 import { Text, View } from "react-native";
@@ -47,16 +49,19 @@ const Register = () => {
         <Text className="font-bold text-xl text-center">
           Get started with Event Booking
         </Text>
-        <View>
-          <View className="flex-row">
+        <View className="gap-5">
+          <View className="flex-row gap-5">
             <ControlledInput
               control={control}
               name="firstName"
               rules={{
                 required: "First name is required",
               }}
-              label="First Name"
-              placeholder="Enter your first name"
+              // label="First Name"
+              // placeholder="Enter your first name"
+              placeholder="First Name"
+              icon={<FontAwesome6 name="user-large" size={22} />}
+              containerClassName='flex-1'
             />
             <ControlledInput
               control={control}
@@ -64,16 +69,21 @@ const Register = () => {
               rules={{
                 required: "Last name is required",
               }}
-              label="Last name"
-              placeholder="Enter your last name"
+              // label="Last name"
+              // placeholder="Enter your last name"
+              placeholder="Last name"
+              icon={<FontAwesome6 name="user-large" size={22} />}
+              containerClassName='flex-1'
             />
           </View>
 
           <ControlledInput
             control={control}
             name="email"
-            label="Email"
-            placeholder="Enter your email"
+            // label="Email"
+            // placeholder="Enter your email"
+            placeholder="Email"
+            icon={<Entypo name="mail" size={24} />}
             autoCapitalize="none"
           />
           <ControlledInput
@@ -83,9 +93,11 @@ const Register = () => {
               required: "Username is required",
             }}
             error={usedUsername ? "Username already in use" : ""}
-            label="Username"
+            // label="Username"
+            // placeholder="Enter user name"
+            placeholder="Username"
             onFocus={() => setUsedUsername(false)}
-            placeholder="Enter user name"
+            icon={<FontAwesome6 name="user-large" size={22} />}
             autoCapitalize="none"
           />
           <ControlledInput
@@ -94,8 +106,10 @@ const Register = () => {
             rules={{
               required: "Password is required",
             }}
-            label="Password"
-            placeholder="Enter password"
+            // label="Password"
+            // placeholder="Enter password"
+            placeholder="Password"
+            icon={<FontAwesome6 name="lock" size={24} />}
             autoCapitalize="none"
           />
         </View>
@@ -103,7 +117,7 @@ const Register = () => {
           title="Register"
           onPress={handleSubmit(submit)}
           isPressed={isPending}
-          className="bg-primary h-[55]"
+          className="bg-primary h-[60]"
           textClassName="text-white"
           disabledClassName="bg-secondary"
         />

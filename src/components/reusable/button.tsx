@@ -16,7 +16,7 @@ const Button: FC<IButton> = ({
     <Pressable
       {...props}
       disabled={isPressed || disabled}
-      className={`items-center justify-center rounded-xl transition-all duration-200 ${(isPressed || disabled) && disabledClassName} ${className}`}
+      className={`items-center justify-center rounded-3xl transition-all duration-200 ${(isPressed || disabled) && disabledClassName} ${className}`}
     >
       {isPressed ? (
         <ActivityIndicator className={textClassName} size={loaderSize} />

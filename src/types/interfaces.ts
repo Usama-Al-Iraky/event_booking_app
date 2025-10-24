@@ -1,7 +1,9 @@
 import { ReactNode } from "react";
 import { Control, ControllerProps, FieldValues, Path } from "react-hook-form";
 import { PressableProps, TextInputProps } from "react-native";
+import { TEvent } from "./event";
 
+// reusable components interfaces
 export interface IEncryptedPassword {
   isVisible: boolean;
   toggleVisibility: () => void;
@@ -29,4 +31,24 @@ export interface IButton extends PressableProps {
   isPressed?: boolean;
   loaderSize?: number | "small" | "large" | undefined;
   disabledClassName?: string;
+}
+export interface IFilterTab extends PressableProps {
+  active?: boolean;
+  value: string | number;
+  name: string;
+  onActive: (value: string | number) => void;
+}
+
+// event components interfaces
+export interface IPopularEvents {
+  events: TEvent[];
+}
+export interface IUpcomingEvent {
+  events: TEvent[];
+}
+export interface IPopularEventCard {
+  event: TEvent;
+}
+export interface IMainEventCard {
+  event: TEvent;
 }

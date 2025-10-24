@@ -50,10 +50,10 @@ export const useLogin = () => {
     isLoading,
   };
 };
-export const useGetLoggedInUserDetails = (id: number) => {
+export const useGetLoggedInUserDetails = (id: string) => {
   const query = useQuery({
     queryKey: ["userDetails"],
-    queryFn: () => get(endpoints.users.show(id)),
+    queryFn: () => get(endpoints.users.show(id)) as Promise<TUser>,
   });
 
   return query;
