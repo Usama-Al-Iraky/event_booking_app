@@ -1,4 +1,4 @@
-# Welcome to your Expo app 👋
+# Welcome to event booking app 👋
 
 This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
 
@@ -10,7 +10,22 @@ This is an [Expo](https://expo.dev) project created with [`create-expo-app`](htt
    npm install
    ```
 
-2. Start the app
+2. Before you begin, you must start the local server to run the backend.
+
+   Use json-server --watch db.json --routes routes.json --port 4000 --host 0.0.0.0
+
+   If you're using an Android emulator, your URL will be http://10.0.2.2:4000
+
+   If you're using an Android phone, your URL will be http://<your-local-ip>:4000
+
+   You can get your local IP address by running the "ipconfig" command in the terminal and getting the IPv4 address.
+
+   Then, place the URL in the .env file as follows:
+   url = your url
+
+   Then you can run the project refer to the scripts in the package.json
+
+3. Start the app
 
    ```bash
    npx expo start

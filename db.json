@@ -1,0 +1,118 @@
+{
+  "users": [
+    {
+      "firstName": "Ahmed",
+      "lastName": "Ibrahim",
+      "email": "test@test.test",
+      "username": "ahmedmohamed",
+      "password": "1234",
+      "displayName": "Ahmed Ibrahim",
+      "id": "1"
+    },
+    {
+      "firstName": "Abo",
+      "lastName": "Yousef",
+      "email": "test",
+      "username": "aboyousef",
+      "password": "123",
+      "displayName": "Abo Yousef",
+      "id": "TfZQ0z2"
+    }
+  ],
+  "events": [
+    {
+      "id": "1",
+      "name": "فرقة أوبرا الإسكندرية للموسيقى والغناء العربى 20-اكتوبر 2025",
+      "cover": "https://www.tazkarti.com/assets/images/imagesref/b206de50-4a07-4902-98ce-66aa3907231e.png",
+      "description": "",
+      "state": "popular",
+      "date": "2025-10-20T18:00:00.086Z",
+      "price": 150,
+      "currency": "EGP"
+    },
+    {
+      "id": "2",
+      "name": "الفنان علي الحجار و فرقته 24-اكتوبر 2025",
+      "cover": "https://www.tazkarti.com/assets/images/imagesref/bfb47df1-3a3a-4b98-8600-f4ececa2f1af.jpeg",
+      "description": "",
+      "state": "new",
+      "date": "2025-10-24T18:00:00.086Z",
+      "price": 200,
+      "currency": "EGP"
+    },
+    {
+      "id": "3",
+      "name": "حفل الفنانة - مى فاروق 26-اكتوبر 2025",
+      "cover": "https://www.tazkarti.com/assets/images/imagesref/1bc29f97-639c-4838-bafa-a4165f9ac4fc.png",
+      "description": "",
+      "state": "popular",
+      "date": "2025-10-26T18:00:00.086Z",
+      "price": 350,
+      "currency": "EGP"
+    },
+    {
+      "id": "4",
+      "name": "حفل الفنان - صابر الرباعى 28-اكتوبر 2025",
+      "cover": "https://www.tazkarti.com/assets/images/imagesref/40d2b625-e210-46b1-b4ca-c58770cc73b4.jpeg",
+      "description": "",
+      "state": "new",
+      "date": "2025-10-28T18:00:00.086Z",
+      "price": 760,
+      "currency": "EGP"
+    },
+    {
+      "id": "5",
+      "name": "Pyramids Sound & Light Show",
+      "cover": "https://www.tazkarti.com/assets/images/imagesref/09e67151-0c1b-403f-8018-e5c701e6fd1b.jpeg",
+      "description": "",
+      "state": "new",
+      "date": "2025-11-01T19:00:00.086Z",
+      "price": 60,
+      "currency": "EGP"
+    },
+    {
+      "id": "6",
+      "name": "Crowd Gigs By Mohamed Helmy",
+      "cover": "https://www.tazkarti.com/assets/images/imagesref/e433adbc-f6ce-4997-b516-9bd5fcc9f5cf.png",
+      "description": "",
+      "state": "new",
+      "date": "2025-10-30T18:00:00.086Z",
+      "price": 850,
+      "currency": "EGP"
+    },
+    {
+      "id": "7",
+      "name": "Harp Group Concert 7-November 2025",
+      "cover": "https://www.tazkarti.com/assets/images/imagesref/293c4c5e-4391-49a2-b6ec-34b6c371fa18.png",
+      "description": "",
+      "state": "popular",
+      "date": "2025-11-07T17:00:00.086Z",
+      "price": 260,
+      "currency": "EGP"
+    }
+  ],
+  "favorites": [
+    {
+      "userId": "1",
+      "eventId": "7",
+      "id": 1
+    },
+    {
+      "userId": "1",
+      "eventId": "3",
+      "id": 2
+    }
+  ],
+  "registeredEvents": [
+    {
+      "userId": "1",
+      "eventId": "3",
+      "id": 1
+    },
+    {
+      "userId": "1",
+      "eventId": "1",
+      "id": 2
+    }
+  ]
+}

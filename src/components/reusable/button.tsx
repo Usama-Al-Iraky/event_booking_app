@@ -10,6 +10,7 @@ const Button: FC<IButton> = ({
   loaderSize = "small",
   disabledClassName,
   disabled,
+  smallText,
   ...props
 }) => {
   return (
@@ -21,7 +22,11 @@ const Button: FC<IButton> = ({
       {isPressed ? (
         <ActivityIndicator className={textClassName} size={loaderSize} />
       ) : (
-        <Text className={`text-xl font-bold ${textClassName}`}>{title}</Text>
+        <Text
+          className={`${smallText ? "text-base" : "text-xl"} font-bold ${textClassName}`}
+        >
+          {title}
+        </Text>
       )}
     </Pressable>
   );

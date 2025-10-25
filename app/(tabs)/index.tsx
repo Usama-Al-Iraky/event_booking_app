@@ -2,25 +2,19 @@ import Header from "@/components/home/header";
 import PopularEvents from "@/components/home/popularEvents";
 import UpcomingEvents from "@/components/home/upcomingEvent";
 import { CustomInput } from "@/components/reusable/inputs";
+import Loading from "@/components/reusable/loading";
 import { useGetEventsList } from "@/hooks/use.handle.events";
 import { TEvent } from "@/types/event";
 import Feather from "@expo/vector-icons/Feather";
 import { StatusBar } from "expo-status-bar";
 import React from "react";
-import { RefreshControl, ScrollView, Text, View } from "react-native";
+import { RefreshControl, ScrollView, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 const Home = () => {
   const { data: events, isLoading, refetch, isRefetching } = useGetEventsList();
 
-  if (isLoading)
-    return (
-      <SafeAreaView className="flex-1">
-        <View className="flex-1 justify-center items-center">
-          <Text> Loading . . . </Text>
-        </View>
-      </SafeAreaView>
-    );
+  if (isLoading) return <Loading />;
   return (
     <SafeAreaView className="flex-1">
       <StatusBar style="dark" />
@@ -31,7 +25,7 @@ const Home = () => {
       >
         <Header />
         {/* Shearch Part */}
-        <View className="p-5">
+        <View className="px-5 pt-3">
           <CustomInput
             placeholder="Search all events..."
             icon={<Feather name="search" size={24} />}

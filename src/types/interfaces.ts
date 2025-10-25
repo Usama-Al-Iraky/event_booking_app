@@ -31,12 +31,23 @@ export interface IButton extends PressableProps {
   isPressed?: boolean;
   loaderSize?: number | "small" | "large" | undefined;
   disabledClassName?: string;
+  smallText?: boolean;
 }
 export interface IFilterTab extends PressableProps {
   active?: boolean;
   value: string | number;
   name: string;
   onActive: (value: string | number) => void;
+}
+
+export interface IProfileItem extends PressableProps {
+  rightSide?: ReactNode;
+  mainText?: string;
+  subText?: string;
+  leftSide?: ReactNode;
+  className?: string;
+  mainTextClassName?: string;
+  subTextClassName?: string;
 }
 
 // event components interfaces

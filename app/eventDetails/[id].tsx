@@ -1,11 +1,24 @@
 import BackButton from "@/components/reusable/backButton";
 import Button from "@/components/reusable/button";
-import { useGetEventDetails } from "@/hooks/use.handle.events";
+import Loading from "@/components/reusable/loading";
+import {
+  useGetEventDetails,
+  useHandleEventFav,
+  useHandleUserEvents,
+} from "@/hooks/use.handle.events";
+import Entypo from "@expo/vector-icons/Entypo";
 import FontAwesome5 from "@expo/vector-icons/FontAwesome5";
 import { useLocalSearchParams } from "expo-router";
 import moment from "moment";
 import React from "react";
-import { Image, RefreshControl, ScrollView, Text, View } from "react-native";
+import {
+  Image,
+  Pressable,
+  RefreshControl,
+  ScrollView,
+  Text,
+  View,
+} from "react-native";
 
 import { SafeAreaView } from "react-native-safe-area-context";
 
@@ -18,23 +31,38 @@ const EventDetails = () => {
     isRefetching,
   } = useGetEventDetails(id.toString());
 
-  if (isLoading)
-    return (
-      <SafeAreaView className="flex-1">
-        <View className="flex-1 justify-center items-center">
-          <Text> Loading . . . </Text>
-        </View>
-      </SafeAreaView>
-    );
+  const { doAddEventToFav, doRemoveFromFav } = useHandleEventFav();
+  const { doAddEventToUser, doRemoveFromUser } = useHandleUserEvents();
+
+  const handleFav = () => {
+    if (event?.fav) {
+      doRemoveFromFav(event?.id || "");
+    } else {
+      doAddEventToFav(event?.id || "");
+    }
+  };
+  const handleUserEvents = () => {
+    if (event?.forThisUser) {
+      doRemoveFromUser(event?.id || "");
+    } else {
+      doAddEventToUser(event?.id || "");
+    }
+  };
+
+  if (isLoading) return <Loading />;
   return (
     <SafeAreaView className="flex-1 p-5 bg-white">
       {/* Header => back btn ,fav and share */}
       <View className="pb-5 flex-row justify-between items-center">
         <BackButton />
         <View className="flex-row items-center gap-6">
-          <Text className="text-black/70">
-            <FontAwesome5 name="heart" size={24} />
-          </Text>
+          <Pressable onPress={handleFav}>
+            <Text
+              className={`${event?.fav ? "text-red-500" : "text-black/70"}`}
+            >
+              <FontAwesome5 name="heart" size={24} />
+            </Text>
+          </Pressable>
           <Text className="text-black/70">
             <FontAwesome5 name="share-alt" size={24} />
           </Text>
@@ -84,6 +112,15 @@ const EventDetails = () => {
             </Text>
           </View>
         </View>
+
+        {/* address */}
+        <View className="flex-row items-center">
+          <Text className="text-gray-300">
+            <Entypo name="location-pin" size={22} />
+          </Text>
+          <Text className="text-sm text-gray-300">Damanhour Theatre</Text>
+        </View>
+
         {/* description */}
         <View className="py-5 gap-3">
           <Text className="font-bold">About this event</Text>
@@ -103,8 +140,10 @@ const EventDetails = () => {
             <Text className="text-gray-400">100 Spot left</Text>
           </View>
           <Button
-            title="Get a Ticket"
+            title={`${event?.forThisUser ? "Leave" : "Get a Ticket"}`}
+            onPress={handleUserEvents}
             className="bg-primary px-4 h-[60]"
+            disabledClassName="bg-secondary"
             textClassName="text-white"
           />
         </View>

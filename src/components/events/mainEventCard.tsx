@@ -1,3 +1,4 @@
+import { useHandleUserEvents } from "@/hooks/use.handle.events";
 import { IMainEventCard } from "@/types/interfaces";
 import Entypo from "@expo/vector-icons/Entypo";
 import { useRouter } from "expo-router";
@@ -8,7 +9,17 @@ import Button from "../reusable/button";
 
 const MainEventCard: FC<IMainEventCard> = ({ event }) => {
   const { push } = useRouter();
-  const nav = () => push(`/(tabs)/events/details/${event?.id}`);
+  const nav = () => push(`/eventDetails/${event?.id}`);
+
+  const { doAddEventToUser, doRemoveFromUser } = useHandleUserEvents();
+
+  const handleUserEvents = () => {
+    if (event?.forThisUser) {
+      doRemoveFromUser(event?.id || "");
+    } else {
+      doAddEventToUser(event?.id || "");
+    }
+  };
   return (
     <Pressable
       onPress={nav}
@@ -44,8 +55,10 @@ const MainEventCard: FC<IMainEventCard> = ({ event }) => {
           </View>
 
           <Button
-            title="Join"
+            title={` ${event?.forThisUser ? "Leave" : "Join"} `}
+            onPress={handleUserEvents}
             className="bg-primary w-[80]"
+            smallText
             textClassName="text-white"
           />
         </View>

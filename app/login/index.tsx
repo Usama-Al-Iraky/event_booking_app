@@ -30,33 +30,38 @@ const LogIn = () => {
       </View>
 
       <View className="gap-5">
-        <ControlledInput
-          control={control}
-          name="username"
-          rules={{
-            required: "Username is required",
-          }}
-          // label="Username"
-          // placeholder="Enter your username"
-          placeholder="Username"
-          icon={<FontAwesome6 name="user-large" size={24} />}
-          autoCapitalize="none"
-        />
-        <ControlledInput
-          control={control}
-          name="password"
-          rules={{
-            required: "Password is required",
-          }}
-          // label="Password"
-          // placeholder="Enter your password"
-          placeholder="Password"
-          icon={<FontAwesome6 name="lock" size={24} />}
-          secureTextEntry
-        />
+        <View className="gap-[50]">
+          <ControlledInput
+            control={control}
+            name="username"
+            rules={{
+              required: "Username is required",
+            }}
+            // label="Username"
+            // placeholder="Enter your username"
+            placeholder="Username"
+            icon={<FontAwesome6 name="user-large" size={24} />}
+            autoCapitalize="none"
+          />
+          <ControlledInput
+            control={control}
+            name="password"
+            rules={{
+              required: "Password is required",
+            }}
+            // label="Password"
+            // placeholder="Enter your password"
+            placeholder="Password"
+            icon={<FontAwesome6 name="lock" size={24} />}
+            secureTextEntry
+          />
+        </View>
         <Text className="pt-4">
           You don&apos;t have an account?
-          <Link href="/login/register" className="text-blue-400"> Register now </Link>
+          <Link href="/login/register" className="text-blue-400">
+            {" "}
+            Register now{" "}
+          </Link>
         </Text>
       </View>
       <Button

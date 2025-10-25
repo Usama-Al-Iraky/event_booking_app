@@ -1,0 +1,4 @@
+{
+  "/favorites": "/favorites?_expand=event",
+  "/registeredEvents": "/registeredEvents?_expand=event"
+}

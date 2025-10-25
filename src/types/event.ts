@@ -7,4 +7,6 @@ export type TEvent = {
   state: "new" | "popular";
   price: number;
   currency: string;
+  fav: boolean;
+  forThisUser: boolean;
 };

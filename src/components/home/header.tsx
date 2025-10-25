@@ -1,17 +1,15 @@
-import { useProvider } from "@/context/provider";
 import { useGetLoggedInUserDetails } from "@/hooks/use.handle.login";
 import Feather from "@expo/vector-icons/Feather";
 import React from "react";
 import { Text, View } from "react-native";
 
 const Header = () => {
-  const { loggedInUserId } = useProvider();
-  const { data: user } = useGetLoggedInUserDetails(loggedInUserId);
+  const { data: user } = useGetLoggedInUserDetails();
   return (
     <View className="flex-row justify-between items-center p-5">
       <View>
-        <Text className="font-[600] text-xl"> Wlcome Back </Text>
-        <Text className="text-center">{user?.displayName}</Text>
+        <Text className="font-bold text-xl"> Welcome Back </Text>
+        <Text className="text-center text-gray-400">{user?.displayName}</Text>
       </View>
       <Feather name="bell" size={24} />
     </View>

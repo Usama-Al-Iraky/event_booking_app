@@ -1,8 +1,8 @@
 import { endpoints } from "@/constants/endpoints";
 import { useProvider } from "@/context/provider";
-import { get, post } from "@/lib/api.config";
+import { get, post, put } from "@/lib/api.config";
 import { TUser } from "@/types/user";
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "expo-router";
 import { useState } from "react";
 import Toast from "react-native-toast-message";
@@ -37,6 +37,10 @@ export const useLogin = () => {
       if (user.length) {
         setLoggedIn(true);
         setLoggedInUserId(user[0].id);
+        Toast.show({
+          type: "success",
+          text1: "Welcome Back",
+        });
         replace("/(tabs)");
       }
     } catch (err) {
@@ -50,20 +54,44 @@ export const useLogin = () => {
     isLoading,
   };
 };
-export const useGetLoggedInUserDetails = (id: string) => {
+export const useGetLoggedInUserDetails = () => {
+  const { loggedInUserId: id } = useProvider();
   const query = useQuery({
-    queryKey: ["userDetails"],
+    queryKey: ["userDetails", id],
     queryFn: () => get(endpoints.users.show(id)) as Promise<TUser>,
   });
 
   return query;
 };
 
+export const useUpdateUser = () => {
+  const { loggedInUserId: id } = useProvider();
+  const { back } = useRouter();
+  const client = useQueryClient();
+  const mutation = useMutation({
+    mutationFn: (query: any) => put(endpoints.users.update(id), query),
+    onSuccess: () => {
+      Toast.show({
+        type: "success",
+        text1: "User updated successfully",
+      });
+      client.invalidateQueries({
+        queryKey: ["userDetails"],
+      });
+      back();
+    },
+  });
+
+  const { mutate } = mutation;
+  return { doUpdateUser: mutate, ...mutation };
+};
+
 export const useLogout = () => {
-  const { setLoggedIn } = useProvider();
+  const { setLoggedIn, setLoggedInUserId } = useProvider();
   const { replace } = useRouter();
   const doLogout = () => {
     setLoggedIn(false);
+    setLoggedInUserId("");
     replace("/login");
   };
   return { doLogout };

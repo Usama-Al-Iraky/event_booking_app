@@ -1,6 +1,8 @@
 import { buildQueryStringRaw } from "@/utils/helpFunctions";
+// eslint-disable-next-line import/no-unresolved
 import { url } from "@env";
 
+console.log('url', url)
 export const apiClient = async (
   endpoint: string,
   options: RequestInit = {}
@@ -30,6 +32,6 @@ export const post = (endpoint: string, payload: any) => {
 export const put = (endpoint: string, payload: any) => {
   return apiClient(endpoint, { method: "PUT", body: JSON.stringify(payload) });
 };
-export const apiDelete = (endpoint: string, id: number) => {
+export const apiDelete = (endpoint: string) => {
   return apiClient(endpoint, { method: "DELETE" });
 };

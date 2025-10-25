@@ -8,7 +8,7 @@ const { width } = Dimensions.get("screen");
 
 const PopularEventCard: FC<IPopularEventCard> = ({ event }) => {
   const { push } = useRouter();
-  const nav = () => push(`/(tabs)/events/details/${event?.id}`);
+  const nav = () => push(`/eventDetails/${event?.id}`);
   return (
     <View style={{ width: width }}>
       <Pressable

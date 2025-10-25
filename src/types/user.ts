@@ -6,5 +6,5 @@ export type TUser = {
   lastName: string;
   displayName: string;
   email: string;
-  events: {};
+  image: string;
 };

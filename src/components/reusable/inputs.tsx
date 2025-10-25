@@ -100,6 +100,7 @@ export const ControlledInput = <T extends FieldValues>({
   rules,
   defaultValue,
   error: commingError,
+  value: commingValue,
   ...inputProps
 }: IControlledInput<T>) => (
   <Controller
@@ -107,7 +108,10 @@ export const ControlledInput = <T extends FieldValues>({
     control={control}
     rules={rules}
     defaultValue={defaultValue}
-    render={({ field: { onChange, onBlur, value }, fieldState: { error } }) => (
+    render={({
+      field: { onChange, onBlur, value = commingValue },
+      fieldState: { error },
+    }) => (
       <CustomInput
         {...inputProps}
         onBlur={onBlur}
